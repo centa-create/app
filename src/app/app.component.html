@@ -1,0 +1,41 @@
+<ion-app>
+  <ion-menu content-id="main-content" side="start">
+    <ion-header>
+      <ion-toolbar color="secondary">
+        <ion-title>
+            <ion-icon name="storefront" slot="start"></ion-icon>
+            SAMMS.FO
+          </ion-title>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content>
+      <ion-list>
+        <ion-menu-toggle auto-hide="false" *ngFor="let p of pages">
+          <ion-item [routerLink]="[p.path]" routerDirection="root" [class.selected]="p.path === router.url">
+            <ion-icon name="storefront" slot="start" *ngIf="p.title === 'Products'"></ion-icon>
+            <ion-label>{{p.title}}</ion-label>
+          </ion-item>
+        </ion-menu-toggle>
+      </ion-list>
+      <ion-footer class="ion-padding">
+        <p class="menu-footer">© 2024 SAMMS.FO</p>
+      </ion-footer>
+    </ion-content>
+  </ion-menu>
+  <div class="ion-page" id="main-content">
+    <ion-header>
+      <ion-toolbar color="primary">
+        <ion-buttons slot="start">
+          <ion-menu-button></ion-menu-button>
+        </ion-buttons>
+        <ion-title>
+          <ion-icon name="storefront" slot="start"></ion-icon>
+          SAMMS.FO
+        </ion-title>
+      </ion-toolbar>
+    </ion-header>
+    <ion-content fullscreen="true">
+      <ion-router-outlet></ion-router-outlet>
+    </ion-content>
+  </div>
+</ion-app>

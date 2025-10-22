@@ -1,0 +1,141 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>
+      <ion-icon name="storefront" slot="start"></ion-icon>
+      SAMMS.FO
+    </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <!-- Hero Section -->
+  <div class="hero-section">
+    <div class="hero-content">
+      <ion-icon name="storefront" size="large" class="hero-icon"></ion-icon>
+      <h1 class="hero-title">SAMMS.FO</h1>
+      <p class="hero-subtitle">Calzado Premium para tu Estilo de Vida</p>
+      <div class="hero-stats">
+        <div class="stat">
+          <ion-icon name="star"></ion-icon>
+          <span>4.8/5</span>
+        </div>
+        <div class="stat">
+          <ion-icon name="people"></ion-icon>
+          <span>10k+ Clientes</span>
+        </div>
+        <div class="stat">
+          <ion-icon name="shield-checkmark"></ion-icon>
+          <span>Garantía</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-bg-pattern"></div>
+  </div>
+
+  <!-- Featured Categories -->
+  <div class="categories-section">
+    <h2 class="section-title">
+      <ion-icon name="grid" slot="start"></ion-icon>
+      Categorías Destacadas
+    </h2>
+    <ion-grid>
+      <ion-row>
+        <ion-col size="6" size-md="3" *ngFor="let category of categories">
+          <div class="category-card" [style.background]="category.color">
+            <ion-icon [name]="category.icon" class="category-icon"></ion-icon>
+            <h3>{{category.name}}</h3>
+            <p>{{category.count}} productos</p>
+          </div>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
+  <!-- Products Section -->
+  <div class="products-section">
+    <h2 class="section-title">
+      <ion-icon name="shirt" slot="start"></ion-icon>
+      Productos Destacados
+    </h2>
+
+    <ion-grid>
+      <ion-row>
+        <ion-col size="12" size-md="6" size-lg="4" *ngFor="let p of products">
+          <ion-card class="product-card" button>
+            <div class="product-badge" *ngIf="p.price < 100">OFERTA</div>
+            <div class="product-image-container">
+              <img [src]="p.image" [alt]="p.name" class="product-image"/>
+              <div class="product-overlay">
+                <ion-button fill="solid" color="light" class="quick-view-btn">
+                  <ion-icon name="eye" slot="start"></ion-icon>
+                  Vista Rápida
+                </ion-button>
+              </div>
+            </div>
+
+            <ion-card-header class="product-header">
+              <ion-card-title class="product-title">{{p.name}}</ion-card-title>
+              <ion-card-subtitle class="product-category">
+                <ion-icon name="pricetag"></ion-icon>
+                {{p.category}}
+              </ion-card-subtitle>
+            </ion-card-header>
+
+            <ion-card-content class="product-content">
+              <p class="product-description">{{p.description}}</p>
+              <div class="product-footer">
+                <div class="price-section">
+                  <span class="current-price">${{p.price | number:'1.0-0'}}</span>
+                  <span class="original-price" *ngIf="p.price < 400000">${{(p.price * 1.3) | number:'1.0-0'}}</span>
+                </div>
+                <div class="rating">
+                  <ion-icon name="star" color="warning" *ngFor="let star of [1,2,3,4,5]"></ion-icon>
+                  <span class="rating-text">(4.5)</span>
+                </div>
+              </div>
+            </ion-card-content>
+
+            <div class="product-actions">
+              <ion-button fill="outline" color="primary" size="small" class="action-btn">
+                <ion-icon name="heart" slot="start"></ion-icon>
+                Favorito
+              </ion-button>
+              <ion-button fill="solid" color="primary" size="small" class="action-btn">
+                <ion-icon name="bag-add" slot="start"></ion-icon>
+                Agregar
+              </ion-button>
+              <ion-button fill="clear" color="medium" size="small" class="action-btn">
+                <ion-icon name="share"></ion-icon>
+              </ion-button>
+            </div>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+
+  <!-- Newsletter Section -->
+  <ion-card class="newsletter-card">
+    <ion-card-content class="ion-text-center">
+      <ion-icon name="mail" size="large" color="primary"></ion-icon>
+      <h3>¡Suscríbete a nuestro Newsletter!</h3>
+      <p>Recibe ofertas exclusivas y las últimas tendencias en calzado</p>
+      <ion-item class="newsletter-input">
+        <ion-input placeholder="Tu email aquí" type="email"></ion-input>
+        <ion-button slot="end" fill="solid" color="primary">
+          <ion-icon name="send" slot="start"></ion-icon>
+          Suscribirse
+        </ion-button>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Loading State -->
+  <ion-card *ngIf="!products || products.length === 0" class="loading-card">
+    <ion-card-content class="ion-text-center">
+      <ion-spinner name="dots" color="primary"></ion-spinner>
+      <h3>Cargando Productos...</h3>
+      <p>Descubriendo las mejores ofertas para ti</p>
+    </ion-card-content>
+  </ion-card>
+</ion-content>

@@ -1,0 +1,36 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "Nike Air Max",
+      "description": "Zapatillas deportivas con amortiguación Air Max para máxima comodidad",
+      "price": 129.99,
+      "image": "https://images.unsplash.com/photo-1549298916-b41d501d3772?w=400",
+      "category": "Deportivas"
+    },
+    {
+      "id": 2,
+      "name": "Adidas Ultraboost",
+      "description": "Zapatillas running con tecnología Boost para rendimiento superior",
+      "price": 189.99,
+      "image": "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=400",
+      "category": "Running"
+    },
+    {
+      "id": 3,
+      "name": "Converse Chuck Taylor",
+      "description": "Clásicas zapatillas de lona, perfectas para el uso diario",
+      "price": 79.99,
+      "image": "https://images.unsplash.com/photo-1607522370275-f14206abe5d3?w=400",
+      "category": "Casual"
+    },
+    {
+      "id": 4,
+      "name": "Puma Suede",
+      "description": "Zapatillas retro con diseño icónico y comodidad moderna",
+      "price": 89.99,
+      "image": "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=400",
+      "category": "Retro"
+    }
+  ]
+}
